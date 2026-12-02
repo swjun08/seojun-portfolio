@@ -1,0 +1,131 @@
+/* 이편한자막 유튜브 데모 (easysub.html #es-live) — easysub.kr lib/demo.css에서 유튜브 데모 부분만 옮김 */
+/* 사이트 데모 — 실제 확장(samsung-extension)의 유튜브 자막·패널, 웹 쉬운말 카드, 학습 카드를 그대로 옮긴 것.
+   색의 뜻도 확장과 같다: 원문 = 먹색, 쉬운말 = 파랑, 수어 어순 = 노랑.
+   기기가 다크 모드면 유튜브 어두운 테마처럼 바뀐다(아래 변수만 바꾼다). */
+
+.dm {
+  --ink0: #14171f; --on-ink0: #fff; --easy0: #1366e4; --sign0: #ffdd00;
+  --bg0: #fff; --sub0: #f3f4f6; --line0: #e5e7eb; --mut0: #6b7280; --faint0: #9ca3af; --txt0: #374151;
+  --chrome0: #f5f6f8; --edge0: #eceef2; --dot0: #dfe2e7; --sel0: #cfe0ff; --hover0: #fff6c2;
+  --easy-tag-bg: #e9f1fe; --sign-tag-bg: #fff4b8; --sign-tag-ink: #6b5600;
+  font-size: 13px; line-height: 1.5; color: var(--ink0); text-align: left; letter-spacing: -0.01em;
+}
+.dm * { box-sizing: border-box; }
+/* :where로 낮춰야 .wd-chip·.yw-back 같은 자기 배경색이 덮이지 않는다 */
+:where(.dm) button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+/* 화면 밖이면 비·파형 같은 계속 도는 움직임을 멈춘다(스크롤이 끊기지 않게) */
+.dm.paused *, .dm.paused *::before, .dm.paused *::after { animation-play-state: paused !important; }
+
+/* 브라우저 틀 */
+.dm-browser { background: var(--bg0); border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px rgba(15, 23, 41, .08), 0 30px 70px -30px rgba(15, 23, 41, .45); }
+.dm-bar { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: var(--chrome0); border-bottom: 1px solid var(--edge0); }
+.dm-dots { display: flex; gap: 6px; }
+.dm-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--dot0); }
+.dm-url { flex: 1; max-width: 420px; margin: 0 auto; height: 26px; border-radius: 8px; background: var(--bg0); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--mut0); box-shadow: 0 0 0 1px var(--edge0); }
+.dm-ext { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--bg0); box-shadow: 0 0 0 1px var(--edge0); }
+.dm-ext img { width: 15px; }
+
+/* ── 유튜브 ── */
+.yt-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; padding: 14px; background: var(--bg0); }
+.yt-player { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0b1220; color: #fff; }
+/* 영상 화면: 실제 플레이어처럼 중성 짙은 회색(사이트의 자막 한 장면 .cf와 같은 색) */
+.yt-scene { position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 38%, #2a2b30 0%, #16171a 60%, #0c0c0e 100%); }
+.yt-anchor { position: absolute; top: 18px; left: 18px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, .85); }
+/* 일기예보 판: 밝은 하늘색, 위쪽 절반에만(아래는 자막 자리) */
+.yt-weather { background: linear-gradient(180deg, #d9e8fb 0%, #eef4fb 55%, #e4ebf3 100%); display: grid; align-content: start; justify-items: center; padding-top: 9%; }
+.yt-weather ~ .yt-anchor { color: #1f2a3a; }
+.yw-head { display: flex; align-items: baseline; gap: 10px; font-size: clamp(14px, 1.9vw, 22px); font-weight: 800; letter-spacing: -0.03em; color: #16202e; }
+.yw-head b { font-size: .62em; font-weight: 700; color: #5b6b80; letter-spacing: 0; }
+.yw-cities { margin-top: 3%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); width: min(84%, 520px); }
+.yw-city { display: grid; justify-items: center; gap: 2px; padding: 8% 0 9%; border-radius: 12px; background: rgba(255, 255, 255, .72); box-shadow: 0 1px 2px rgba(22, 32, 46, .06); }
+.yw-city b { font-size: clamp(11px, 1.2vw, 14px); font-weight: 700; color: #16202e; }
+.yw-city i { width: clamp(22px, 3.2vw, 38px); height: clamp(22px, 3.2vw, 38px); }
+.yw-city i svg { width: 100%; height: 100%; }
+.yw-city span { font-size: clamp(10px, 1.1vw, 13px); font-weight: 600; color: #5b6b80; font-variant-numeric: tabular-nums; }
+.yw-city em { font-style: normal; color: #1366e4; }
+@media (max-width: 640px) { .yw-cities, .yw-head { display: none; } } /* 좁은 화면은 자막·버튼이 영상 대부분을 덮어 하늘색 바탕만 */
+.yt-anchor::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff4d4f; }
+.yt-cap-zone { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); width: min(92%, 560px); display: grid; justify-items: center; gap: 8px; }
+.yt-cap { max-width: 100%; padding: 5px 16px 7px; border-radius: 8px; background: rgba(8, 9, 12, .75); color: #fff; font-size: clamp(14px, 1.9vw, 21px); font-weight: 600; line-height: 1.55; text-align: center; word-break: keep-all; }
+/* 누를 수 있는 낱말은 점선 밑줄 — 눌러 볼 수 있다는 걸 보이게 */
+.yt-cap .w { cursor: pointer; border-radius: 3px; text-decoration: underline 2px dotted rgba(255, 255, 255, .5); text-underline-offset: 6px; transition: text-decoration-color .12s, background .12s; }
+.yt-cap .w:hover, .yt-cap .w.sel { text-decoration: underline 2px solid #ffdd00; background: rgba(255, 221, 0, .16); }
+.yt-cap.fade { animation: capin .35s ease both; }
+@keyframes capin { from { opacity: 0; transform: translateY(4px); } }
+.yt-controls { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
+.yt-track { position: absolute; left: 14px; right: 14px; top: 2px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .25); }
+.yt-track i { display: block; height: 100%; width: var(--p, 0%); background: #ff0033; border-radius: inherit; transition: width .25s linear; }
+.yt-play { width: 16px; height: 16px; }
+.yt-time { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
+.yt-ext { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.yt-ext img { width: 18px; }
+.yt-ext span { width: 28px; height: 16px; border-radius: 999px; background: #1366e4; position: relative; }
+.yt-ext span::after { content: ""; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.yt-title { grid-column: 1; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; padding: 2px 2px 0; }
+
+/* "눌러 보세요" 말풍선 — 처음 한 번 눌러 볼 때까지 낱말 바로 아래에서 살짝 뛴다(위는 모드 스위치 자리) */
+.dm-hint { position: absolute; z-index: 5; transform: translate(-50%, 0); pointer-events: none; white-space: nowrap; padding: 7px 12px; border-radius: 999px; background: #ffdd00; color: #14171f; font-size: 12.5px; font-weight: 800; box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .45); animation: hint 1.4s ease-in-out infinite; transition: opacity .25s; }
+.dm-hint::after { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.dm-hint[hidden] { display: block !important; opacity: 0; }
+@keyframes hint { 50% { margin-top: -5px; } }
+
+/* 모드 스위치(확장의 .ieasy-seg--mode) */
+.dm-seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 999px; background: var(--sub0); isolation: isolate; }
+.dm-seg::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; z-index: -1; width: calc((100% - 6px) / 3); border-radius: 999px; background: var(--m); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .22s cubic-bezier(.2, .8, .2, 1), background-color .22s; }
+.dm-seg button { height: 30px; padding: 0 8px; border-radius: 999px; color: var(--mut0); font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .22s; }
+.dm-seg button[aria-pressed="true"] { color: var(--m-on); }
+[data-mode="original"] { --m: var(--ink0); --m-on: var(--on-ink0); }
+[data-mode="easy"] { --m: var(--easy0); --m-on: #fff; }
+[data-mode="ksl"] { --m: var(--sign0); --m-on: #14171f; }
+.yt-modes { width: 250px; background: rgba(16, 17, 20, .78); }
+.yt-modes button { height: 28px; color: rgba(255, 255, 255, .72); }
+.yt-modes[data-mode="original"] { --m: #fff; --m-on: #14171f; }
+
+/* 오른쪽 패널(확장의 #ieasy-video-panel) */
+.yt-panel { display: flex; flex-direction: column; min-height: 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line0); overflow: hidden; background: var(--bg0); grid-row: span 2; max-height: 420px; }
+.yp-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 10px 14px; }
+.yp-brand { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+.yp-brand img { width: 18px; }
+.yp-icons { display: flex; gap: 2px; color: var(--mut0); }
+.yp-icons i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; }
+.yp-icons svg { width: 16px; height: 16px; }
+.yp-modes { margin: 0 12px 10px; }
+.yp-body { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 0 8px 10px; scrollbar-width: thin; }
+.yp-search { margin: 0 4px 6px; height: 32px; border-radius: 999px; background: var(--sub0); display: flex; align-items: center; gap: 6px; padding: 0 12px; color: var(--faint0); font-size: 12.5px; }
+.yp-row { width: 100%; cursor: pointer; display: grid; grid-template-columns: 38px 1fr; gap: 6px; padding: 7px 8px 7px 4px; border-radius: 10px; font-size: 13px; line-height: 1.6; text-align: left; transition: background .12s; }
+.yp-row:hover { background: var(--sub0); }
+.yp-row time { font-size: 11.5px; color: var(--faint0); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.yp-row.on { background: color-mix(in srgb, var(--m) 10%, transparent); box-shadow: inset 3px 0 0 var(--m); }
+.yp-row.on time { color: var(--ink0); font-weight: 700; }
+.yp-row .w { cursor: pointer; text-decoration: underline 1px dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 4px; }
+.yp-row .w:hover { text-decoration: underline 1.5px solid currentColor; }
+.yt-panel[data-mode="ksl"] .yp-row.on { background: color-mix(in srgb, #ffdd00 20%, transparent); box-shadow: inset 3px 0 0 #e0b800; }
+
+/* 낱말 보기 */
+.yw { padding: 2px 6px 6px; display: grid; gap: 10px; animation: capin .25s ease both; }
+.yw-back { justify-self: start; display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 10px 0 6px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--mut0); background: var(--sub0); }
+.yw-title { display: flex; align-items: center; gap: 6px; font-size: 24px; font-weight: 750; letter-spacing: -0.03em; }
+.yw-title button { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--mut0); }
+.yw-title button:hover { background: var(--sub0); color: var(--ink0); }
+.yw-title svg { width: 16px; height: 16px; }
+.yw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: 999px; background: var(--sub0); }
+.yw-tabs span { height: 30px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--mut0); }
+.yw-tabs span.on { background: var(--bg0); color: var(--ink0); box-shadow: 0 1px 3px rgba(20, 23, 31, .14); }
+.yw-stage { position: relative; aspect-ratio: 700 / 466; border-radius: 10px; overflow: hidden; background: radial-gradient(90% 90% at 50% 35%, #aeb9c6, #7a8797); color: #f3f5f8; display: grid; place-items: center; font-size: 12.5px; text-align: center; padding: 0; }
+.yw-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* 어떤 낱말의 수어인지 영상 위에 붙인다(확장의 "1 / 1 · 신청" 표시와 같은 자리) */
+.yw-badge { position: absolute; z-index: 1; left: 6px; top: 6px; max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 8px; border-radius: 999px; background: rgba(10, 12, 16, .62); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; }
+.yw-def { font-size: 13px; color: var(--txt0); }
+.yw-def small { display: block; font-size: 11.5px; color: var(--faint0); margin-bottom: 2px; }
+.yw-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.yw-actions a, .yw-actions button { height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; background: var(--sub0); }
+.yw-actions .on { background: var(--ink0); color: var(--on-ink0); }
+
+@media (max-width: 760px) {
+  .yt-body { grid-template-columns: 1fr; }
+  .yt-panel { grid-row: auto; max-height: 340px; }
+  .yt-cap-zone { bottom: 50px; }
+  .yt-modes { width: 210px; }
+  .yt-anchor { display: none; }
+}
+

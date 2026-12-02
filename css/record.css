@@ -1,0 +1,85 @@
+/* record.html 전용 (site.css 다음에 링크) */
+
+/* 머리 */
+.rp-head { display: flex; align-items: flex-end; gap: clamp(20px, 3vw, 32px); margin-top: 32px; }
+.rp-photo { flex: none; width: clamp(88px, 9vw, 120px); height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.rp-asof { margin-top: 12px; font-size: var(--fs-sm); color: var(--fg-3); }
+.rp-stats { margin-top: clamp(48px, 6vw, 80px); }
+@media (min-width: 640px) { .rp-stats { --cols: 4; } }
+
+/* 본문: 왼쪽 고정 목차 3열 | 오른쪽 장 9열 */
+.rp-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); margin-top: clamp(80px, 9vw, 128px); }
+.rp-toc { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--hh) + 40px); transition: top .45s var(--ease); }
+.site-header.is-hidden ~ main .rp-toc { top: 40px; }
+.rp-toc ul { border-left: 1px solid var(--line); }
+.rp-toc a { display: flex; align-items: center; min-height: 40px; padding-left: 18px; margin-left: -1px; border-left: 2px solid transparent; font-size: var(--fs-sm); font-weight: 500; color: var(--fg-3); transition: color .2s, border-color .2s; }
+.rp-toc a:hover { color: var(--fg); }
+.rp-toc a[aria-current] { color: var(--fg); font-weight: 700; border-left-color: var(--fg); }
+.rp-main { grid-column: 4 / -1; min-width: 0; }
+
+/* 장 */
+.rp-ch { scroll-margin-top: calc(var(--hh) + 40px); }
+.rp-ch + .rp-ch { margin-top: clamp(88px, 9vw, 128px); }
+.rp-ch__title { font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; margin-bottom: 28px; }
+.rp-ch__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.rp-ch__head .rp-ch__title { margin-bottom: 0; }
+.rp-ch__head .rp-links { margin-top: 0; }
+.rp-ch .rec-group + .rec-group { margin-top: 48px; }
+
+/* 목록: 기간이 길어 날짜 칸을 넓힘 (오른쪽 빈 칸 없이 2칸) */
+.rp-main .rows > li { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .rp-main .rows > li { grid-template-columns: 184px minmax(0, 1fr); }
+  .rp-main .rp-mini > li { grid-template-columns: 112px minmax(0, 1fr); }
+  .rp-main .rp-plain > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 목록 보조 줄: 가운뎃점 매달기 */
+.rows .rows__sub { padding-left: .8em; text-indent: -.8em; line-height: 1.65; }
+.rows .rows__sub:first-of-type { margin-top: 6px; }
+
+/* 이편한자막 주요 일정 (작은 하위 목록) */
+.rp-mini__label { margin-top: 18px; font-size: var(--fs-xs); font-weight: 700; color: var(--fg-3); }
+.rp-mini { margin: 6px 0 10px; border-top-color: var(--line); }
+.rp-mini > li { padding: 8px 0; }
+.rp-mini .rows__date { font-size: var(--fs-xs); font-weight: 400; }
+.rp-mini .rows__title { font-size: var(--fs-sm); font-weight: 500; }
+
+/* 링크 줄 */
+.rp-links { display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: 4px; }
+.rp-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--fs-sm); font-weight: 600; color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.rp-links a:hover { text-decoration-color: currentColor; }
+
+
+/* 언어: 날짜 칸 없음 */
+.rp-plain > li { grid-template-columns: minmax(0, 1fr); }
+
+/* 언론 보도: 줄 전체가 링크 */
+a.rp-press { display: block; }
+a.rp-press:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* 기술: 장 제목 바로 아래 칩 */
+.rp-skill .chips { margin-top: 0; }
+
+.rp-end { margin-top: 64px; }
+
+/* 1023px 이하: 한 열, 목차는 위쪽 가로 스크롤 띠 */
+@media (max-width: 1023.98px) {
+  .rp-body { grid-template-columns: minmax(0, 1fr); }
+  .rp-toc { grid-column: 1; top: var(--hh); z-index: 10; margin: 0 calc(var(--gutter) * -1) 48px; padding-inline: var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .site-header.is-hidden ~ main .rp-toc { top: 0; }
+  .rp-toc::-webkit-scrollbar { display: none; }
+  .rp-toc { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); }
+  .rp-toc a:focus-visible { outline-offset: -3px; }
+  .rp-toc ul { display: flex; margin-inline: -11px; border-left: 0; }
+  .rp-toc li { flex: none; }
+  .rp-toc a { min-height: 48px; padding: 0 11px; margin: 0; border-left: 0; white-space: nowrap; }
+  .rp-toc a[aria-current] { background: linear-gradient(var(--fg), var(--fg)) no-repeat 11px 100% / calc(100% - 22px) 2px; }
+  .rp-main { grid-column: 1; }
+  .rp-ch { scroll-margin-top: calc(var(--hh) + 72px); }
+}
+@media (max-width: 639.98px) {
+  .rp-head { margin-top: 20px; }
+  .rp-ch .rec-group + .rec-group { margin-top: 40px; }
+  .rp-end { margin-top: 48px; }
+}

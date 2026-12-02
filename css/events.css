@@ -1,0 +1,94 @@
+/* events.html 전용. 토큰·크기는 site.css 값만 쓴다. */
+
+.ev-back { margin: -12px 0 28px -2px; }
+.ev-label { margin-bottom: 10px; font-size: 15px; font-weight: 700; color: var(--fg-3); line-height: 1.5; }
+.split__media > .block:first-child { margin-top: 6px; }
+
+.ev-stats { --cols: 4; margin-top: clamp(64px, 7vw, 104px); }
+.ev-ksdc-stats { --cols: 3; }
+.ev-part { margin-top: clamp(88px, 10vw, 140px); }
+.ev-part > .sec-title { margin-bottom: 28px; }
+
+/* 행사 표: 날짜 2열 | 행사 4열 | 역할 4열 | 규모 2열 (12열 격자에 맞춤) */
+.ev-table__head, .ev-table .rows > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+.ev-table__head > :nth-child(1), .ev-table .rows__date { grid-column: 1 / span 2; }
+.ev-table__head > :nth-child(2), .ev-table .rows__title { grid-column: 3 / span 4; }
+.ev-table__head > :nth-child(3), .ev-role { grid-column: 7 / span 4; }
+.ev-table__head > :nth-child(4), .ev-size { grid-column: 11 / -1; }
+.ev-table__head { padding-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--fg-3); }
+.ev-table__head span:last-child, .ev-size { text-align: right; }
+.ev-table .rows > li { padding: 20px 0; align-items: baseline; }
+.ev-role { font-size: 15px; line-height: 1.6; color: var(--fg-2); }
+.ev-size { font-size: 17px; font-weight: 600; white-space: nowrap; }
+.ev-size.rows__val { font-weight: 700; }
+
+/* 이야기 세 개: unitour .ut-dec 격자. 왼쪽 4열 번호·제목·행사 | 오른쪽 8열 상황·한 일·결과 */
+.ev-story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); padding-top: 40px; border-top: 1px solid var(--line-strong); }
+.ev-story + .ev-story { margin-top: clamp(80px, 9vw, 128px); }
+.ev-story__aside { grid-column: 1 / span 4; }
+.ev-story__body { grid-column: 5 / -1; }
+.ev-story__no { font-size: clamp(36px, 3.4vw, 50px); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.ev-story__event { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--fg-3); }
+.ev-story__title { margin-top: 20px; max-width: 10em; font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; }
+
+.ev-steps > div:first-child { padding-top: 0; border-top: 0; }
+.ev-steps > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.ev-steps > div:last-child { border-bottom: 1px solid var(--line); }
+.ev-steps dt { font-size: 15px; font-weight: 700; color: var(--fg-3); line-height: 1.75; }
+.ev-steps dd { color: var(--fg-2); }
+.ev-note { display: block; margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--fg-3); }
+
+.ev-perks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px; margin-top: 16px; }
+.ev-perks > li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--fg); font-weight: 600; }
+.ev-perks > li > span { flex: none; width: 1em; color: var(--fg-3); font-weight: 700; }
+
+.ev-sheet { margin-top: 20px; }
+.ev-sheet table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.ev-sheet th, .ev-sheet td { padding: 10px 12px 10px 0; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ev-sheet th { font-weight: 700; color: var(--fg-3); border-bottom-color: var(--line-strong); }
+.ev-sheet td { color: var(--fg-2); }
+.ev-sheet figcaption { margin-top: 10px; font-size: 14px; color: var(--fg-3); }
+
+/* KSDC + 사진 */
+.ev-ksdc-title { margin-top: 8px; }
+.ev-sub { display: block; margin-top: 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-2); }
+.ev-text { margin-top: 24px; color: var(--fg-2); }
+.split__media > .ev-ksdc-stats + .caption { margin-top: 16px; }
+.ev-photos { margin-top: clamp(80px, 9vw, 128px); }
+.ev-photos__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
+.ev-photos__grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-media); background: var(--panel); }
+.ev-photos figcaption { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--fg-3); }
+
+@media (max-width: 1023.98px) {
+  .ev-story__aside, .ev-story__body { grid-column: 1 / -1; }
+  .ev-story__aside { margin-bottom: 28px; }
+  .ev-story__title { max-width: none; }
+  .ev-stats { --cols: 2; }
+}
+
+@media (max-width: 639.98px) {
+  .ev-back { margin: -8px 0 20px -2px; }
+  /* 행사 표 → 세로 목록 */
+  .ev-table__head { display: none; }
+  .ev-table .rows > li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 4px; padding: 16px 0; }
+  .ev-table .rows__date { grid-column: 1 / -1; }
+  .ev-table .rows__title { grid-column: 1; }
+  .ev-size { grid-column: 2; grid-row: 2; font-size: 16px; }
+  .ev-role { grid-column: 1 / -1; margin-top: 2px; font-size: 14px; }
+  .ev-story { padding-top: 32px; }
+  .ev-story__no { font-size: 36px; }
+  .ev-story__aside { margin-bottom: 20px; }
+  .ev-story__title { margin-top: 14px; }
+  .ev-steps > div { grid-template-columns: 1fr; row-gap: 4px; padding: 14px 0; }
+  .ev-steps dt { font-size: 14px; }
+  .ev-sheet th, .ev-sheet td { padding-right: 8px; font-size: 14px; }
+  .ev-ksdc-stats { --cols: 2; }
+  .ev-ksdc-stats .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ev-sub { font-size: 16px; margin-top: 6px; }
+  .ev-photos__grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* 이야기: 왼쪽 번호·제목 고정, 오른쪽 내용만 스크롤 (사용자 요청 2026-12-02) */
+.ev-story { align-items: start; }
+.ev-story__aside { position: sticky; top: calc(var(--hh) + 32px); }
+@media (max-width: 1023.98px), (max-height: 599.98px) { .ev-story__aside { position: static; } }

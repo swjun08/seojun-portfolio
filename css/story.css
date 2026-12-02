@@ -1,0 +1,80 @@
+/* story.html 전용 (site.css 다음에 링크) */
+
+/* 진행 막대: 헤더 밝기에 맞춰 색 전환 */
+body:has(.site-header[data-theme="dark"]) .progress { color: #f5f5f7; }
+
+/* 제목 아래 앵커 링크 */
+.essay__jump { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; font-size: 16px; font-weight: 600; color: var(--fg-3); transition: color .2s; }
+.essay__jump:hover { color: var(--fg); }
+
+/* 첫 줄 */
+.essay__body > p.essay__lead { font-size: 22px; font-weight: 600; line-height: 1.6; letter-spacing: -0.02em; color: var(--fg); }
+
+/* 이편한자막은? 상자: 얇은 테두리 */
+.essay__body > .def { padding: 26px 28px 14px; background: transparent; border: 1px solid var(--chip); }
+.essay__body > .def > h2 { margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: 0; color: var(--fg); }
+.def__links { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 28px; margin-top: 10px; }
+.def__links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line); transition: text-decoration-color .2s; }
+.def__links a:hover { text-decoration-color: var(--fg); }
+
+/* 넓은 그림: 에세이 폭보다 넓게 */
+@media (min-width: 1024px) {
+  .essay__body > figure.is-wide { --w: min(920px, calc(100vw - var(--gutter) * 2)); width: var(--w); margin-left: calc((100% - var(--w)) / 2); }}
+
+/* 잘라 보여 주는 그림 */
+.crop { overflow: hidden; border-radius: 12px; background: var(--panel); }
+.essay__body > figure .crop img { max-width: none; border-radius: 0; }
+/* 은상 사진: 왼쪽 다른 학교 패널을 잘라 냄 (원본 x 392px부터, 위쪽 4:3) */
+.crop--booth { aspect-ratio: 4 / 3; }
+.essay__body > figure .crop--booth img { width: 140.9%; margin-left: -40.9%; }
+/* 공지 캡처: 탭·제목·본문 첫 줄만 (원본 x 600–1470, y 140–630) */
+.crop--shot { aspect-ratio: 870 / 490; border: 1px solid var(--line); }
+.essay__body > figure .crop--shot img { width: 206.897%; margin-left: -68.966%; margin-top: -16.092%; }
+
+/* 두 장 나란히: 높이를 맞추려고 원본 비율로 폭을 나눔 */
+.pair__row { display: flex; gap: 12px; }
+.pair__row img { min-width: 0; }
+.pair__row img:first-child { flex: 804 1 0; }
+.pair__row img:last-child { flex: 1931 1 0; }
+
+
+/* 인용 */
+
+/* 관계 장 제목 아래 */
+#relationship .essay__body { margin-top: 48px; }
+.essay__body > .timeline { margin-top: 56px; }
+.timeline__seq { font-size: 15px; font-weight: 600; line-height: 1.75; color: var(--fg-3); }
+
+/* 맺음 */
+.closing { font-size: 22px; line-height: 1.8; letter-spacing: -0.02em; color: var(--fg-2); }
+.closing b { color: var(--fg); }
+
+@media (max-width: 639.98px) {
+  .essay__body > p.essay__lead { font-size: 20px; }
+  .essay__body > .def { padding: 20px 18px 8px; }
+  .crop { border-radius: 0; }
+  .crop--shot { border-inline: 0; }
+  .pair__row { flex-direction: column; gap: 8px; }
+  .pair__row img { flex: none; }
+  #relationship .essay__body { margin-top: 36px; }
+  .closing { font-size: 19px; line-height: 1.75; }
+  .closing-btns .btn { flex: 1 1 auto; padding: 0 14px; font-size: 15px; white-space: nowrap; }
+  .closing-btns .arr { display: none; }
+}
+
+/* 본문 읽기 모션: 문단이 화면 가운데로 올라오며 위 줄부터 회색 → 진한 색으로 채워짐.
+   스크롤 연동 애니메이션을 지원하는 브라우저에서만, 모션 줄이기 설정이면 끔. 미지원이면 원래 색 그대로 */
+@property --read { syntax: '<percentage>'; inherits: false; initial-value: 108%; }
+@keyframes essay-read { from { --read: 0%; } to { --read: 108%; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .essay__body > p:not(.essay__lead) {
+      background-image: linear-gradient(to bottom, var(--fg) calc(var(--read) - 8%), var(--fg-3) var(--read));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: essay-read linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 45%;
+    }
+  }
+}

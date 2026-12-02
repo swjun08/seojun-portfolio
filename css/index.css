@@ -1,0 +1,30 @@
+/* 홈 전용 */
+
+/* 기간 알약: 바깥선을 안쪽 그림자로 그려 안쪽 알약과 같은 곡선을 쓴다 */
+.pill { border: 0; box-shadow: inset 0 0 0 1px currentColor; }
+.pill > b { margin: 0; }
+
+/* 01 노트북: 화면을 구멍보다 살짝 크게 잡아 가장자리 틈을 프레임이 덮는다 (구멍 x183–1619, y37–970) */
+#easysub .laptop__screen { left: 9.89%; top: 3.02%; width: 80.28%; height: 86.34%; }
+
+/* 결과·맡은 일: 마지막 줄에 한 단어만 남지 않게 */
+.results > li, .list > li { text-wrap: pretty; }
+
+/* 이력: 보조 정보는 제목 아래 줄로 */
+#record .rows--compact .rows__title small { display: block; margin: 2px 0 0; font-size: 14px; }
+@media (max-width: 1199.98px) { #record .rec__col { grid-column: 1 / -1; } }
+/* 기간이 긴 줄(2025.01 – 2025.03)이 제목과 겹치지 않게 */
+@media (min-width: 640px) { #record .rows--compact > li { grid-template-columns: 136px minmax(0, 1fr); } }
+
+/* 표지 제목: 모바일에서만 '좋은 서비스는' 뒤에서 줄바꿈 */
+.br-m { display: none; }
+@media (max-width: 639.98px) { .br-m { display: inline; } }
+
+/* 왼쪽 고정 칸: 번호·역할·설명의 무게를 줄여 제목이 먼저 보이게. 설명은 상자 대신 가는 선 아래 글로 */
+.pin__side .ch-head { gap: 16px; margin-bottom: 32px; }
+.pin__side .ch-no { font-size: clamp(56px, 5.6vw, 80px); }
+.pin__side .ch-role { font-size: 17px; font-weight: 500; }
+.pin__intro .def { margin-top: 28px; padding: 20px 0 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+.pin__intro .def > h3 { margin-bottom: 4px; font-size: 14px; color: var(--fg-3); }
+.pin__intro .def > p { font-size: 16px; }
+.pin__side .btns { margin-top: 32px; }

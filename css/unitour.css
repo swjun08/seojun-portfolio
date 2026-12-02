@@ -1,0 +1,75 @@
+/* unitour.html 전용. 토큰·크기는 site.css 값만 쓴다. */
+
+.ut-back { margin: -12px 0 28px -2px; }
+.ut-label { margin-bottom: 10px; font-size: 15px; font-weight: 700; color: var(--fg-3); line-height: 1.5; }
+.split__media > .block:first-child { margin-top: 6px; }
+
+/* 개요 표 */
+.ut-facts { margin-top: 28px; border-top: 1px solid var(--line); }
+.ut-facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ut-facts dt { font-size: 15px; font-weight: 700; color: var(--fg-3); line-height: 1.75; }
+.ut-facts dd { color: var(--fg-2); }
+.ut-hero { max-width: 880px; margin: clamp(56px, 7vw, 104px) auto 0; }
+.ut-hero img { width: 100%; border-radius: var(--r-media); }
+
+/* 문제 */
+.ut-text { margin-top: 24px; color: var(--fg-2); }
+.ut-needs { margin-top: 28px; border-top: 1px solid var(--line-strong); }
+.ut-needs > li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-weight: 600; line-height: 1.6; }
+.ut-needs > li > span { flex: none; width: 1em; color: var(--fg-3); font-weight: 700; }
+
+/* 그림: 둥근 캡처 */
+.ut-shot img { width: 100%; border-radius: var(--r-media); }
+.ut-shot .pc img { border-radius: 0; }
+.ut-crop img { aspect-ratio: 2000 / 1200; object-fit: cover; object-position: 50% 0; }
+
+/* 결정: 분류 머리 + 카드(왼쪽 4열 번호·제목 | 오른쪽 8열 상황·결정·이유·결과) */
+.ut-cat { margin-bottom: clamp(48px, 6vw, 80px); }
+.ut-cat .sec-title { margin-top: 8px; }
+.ut-dec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); padding-top: 32px; border-top: 1px solid var(--line-strong); }
+.ut-dec + .ut-dec { margin-top: clamp(80px, 9vw, 128px); }
+.ut-dec:not(:has(.ut-shot)) + .ut-dec { margin-top: clamp(56px, 6vw, 72px); }
+.ut-dec__aside { grid-column: 1 / span 4; }
+.ut-dec__body { grid-column: 5 / -1; }
+.ut-dec__no { font-size: 15px; font-weight: 700; color: var(--fg-3); line-height: 1.75; }
+.ut-dec__title { margin-top: 8px; max-width: 10em; font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; }
+.ut-steps > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.ut-steps > div:first-child { padding-top: 0; border-top: 0; }
+.ut-steps > div:last-child { border-bottom: 1px solid var(--line); }
+.ut-steps dt { font-size: 15px; font-weight: 700; color: var(--fg-3); line-height: 1.75; }
+.ut-steps dd { color: var(--fg-2); }
+.ut-steps > div:last-child dd { color: var(--fg); font-weight: 600; }
+.ut-shot { margin-top: 40px; }
+.ut-shot--next { margin-top: 24px; }
+
+/* 결과 */
+.ut-stats { --cols: 3; margin-top: 48px; }
+.ut-stats .stat__num { font-size: clamp(48px, 6vw, 64px); }
+.ut-tech { margin-top: clamp(64px, 7vw, 96px); }
+.ut-tech .chips { margin-top: 0; }
+
+@media (max-width: 1023.98px) {
+  .ut-dec__aside, .ut-dec__body { grid-column: 1 / -1; }
+  .ut-dec__aside { margin-bottom: 28px; }
+  .ut-dec__title { max-width: none; }
+}
+
+@media (max-width: 639.98px) {
+  .ut-back { margin: -8px 0 20px -2px; }
+  .ut-facts > div { grid-template-columns: 80px minmax(0, 1fr); column-gap: 16px; }
+  .ut-dec { padding-top: 24px; }
+  .ut-dec__aside { margin-bottom: 20px; }
+  .ut-steps > div { grid-template-columns: 1fr; row-gap: 4px; padding: 14px 0; }
+  .ut-steps dt { font-size: 14px; }
+  .ut-shot { margin-top: 28px; }
+  .ut-shot--next { margin-top: 16px; }
+  .ut-stats { --cols: 2; row-gap: 32px; }
+  .ut-stats li:last-child { grid-column: 1 / -1; }
+  .ut-stats .stat__num { font-size: 44px; }
+}
+
+/* 결정 항목: 왼쪽 번호·제목 고정, 오른쪽 내용만 스크롤 (사용자 요청 2026-12-02) */
+.ut-dec { align-items: start; }
+.ut-dec__aside { position: sticky; top: calc(var(--hh) + 32px); }
+.ut-results { margin-top: 40px; max-width: 880px; }
+@media (max-width: 1023.98px), (max-height: 599.98px) { .ut-dec__aside { position: static; } }
