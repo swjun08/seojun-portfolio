@@ -71,11 +71,12 @@ main > .es-top:first-child { padding-top: calc(var(--hh) + 32px); }
 .es-col:last-child { grid-column: 7 / -1; }
 .es-col__title { margin-bottom: 18px; font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.02em; }
 .es-col__body { font-size: 16px; line-height: 1.8; color: var(--fg-2); }
-.es-sel { margin-top: 24px; border-top: 1px solid var(--line); }
-.es-sel > li { display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 600; }
+.es-sel { border-top: 1px solid var(--line-strong); }
+.es-sel > li { display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; line-height: 1.55; }
+.es-sel small { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; color: var(--fg-3); }
 .es-sel__logo { flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 36px; }
 .es-sel__logo img { width: 100%; height: 100%; object-fit: contain; }
-.es-press { margin-top: 12px; }
+.es-press { margin-top: 20px; }
 .es-press > span { margin-right: 6px; font-weight: 700; }
 
 /* 6 맡은 일 */

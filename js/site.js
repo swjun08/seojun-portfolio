@@ -7,21 +7,6 @@
   var html = document.documentElement;
   window.__site = true;
 
-  /* ---------- 복사 버튼: [data-copy="텍스트"] (+ 선택 [data-copy-status] 대상) ---------- */
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
-      var out = document.querySelector(btn.getAttribute('data-copy-status') || '#copy-status');
-      var done = function (ok) { if (out) out.textContent = ok ? '복사했습니다' : '복사하지 못했습니다. 직접 선택해 주세요'; };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-      else {
-        var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select();
-        var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
-        t.remove(); done(ok);
-      }
-    });
-  });
   // 인라인 폴백이 이미 html.js 를 뗐으면(이 파일이 2.5초 넘게 늦음) 보이는 상태 그대로 두고 모션은 쓰지 않는다
   if (!html.classList.contains('js')) return;
 

@@ -297,15 +297,6 @@ main > .sec:first-child:not(.cover) { padding-top: calc(var(--hh) + var(--sec-y)
 .next:hover .next__arrow { transform: translateX(8px); }
 .next-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
 
-/* ============ 14. 연락 ============ */
-.contact { min-height: calc(100svh - 52px); display: flex; flex-direction: column; justify-content: center; }
-.contact__mail { display: inline-block; margin-top: 7px; padding-block: 7px; font-size: clamp(26px, 3.6vw, 48px); font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px; transition: text-decoration-color .2s; }
-.contact__mail:hover { text-decoration-color: currentColor; }
-.contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 20px; }
-.contact__act { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 500; color: var(--fg-3); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: color .2s, text-decoration-color .2s; }
-.contact__act:hover { color: var(--fg); text-decoration-color: currentColor; }
-.contact__status { font-size: 15px; color: var(--fg-3); }
-
 /* ============ 15. 푸터 ============ */
 .site-footer { padding: 72px 0 40px; border-top: 1px solid var(--line); }
 .site-footer__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: 36px; }

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유니투어 · 박서준</title>
-<meta name="description" content="강원도 삼척의 단체 여행사 유니투어의 웹사이트와 관리자 페이지를 외주로 만들었습니다. 정보 구조 설계부터 백엔드까지, 화면마다 내린 결정과 이유.">
+<meta name="description" content="강원도 삼척의 단체 여행사 유니투어의 웹사이트와 관리자 페이지를 외주로 혼자 만들었습니다. UI/UX, 프론트엔드, 백엔드, 품질 확인에서 내린 결정과 이유를 적었습니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="유니투어 · 박서준">
-<meta property="og:description" content="강원도 삼척의 단체 여행사 유니투어의 웹사이트와 관리자 페이지를 외주로 만들었습니다. 정보 구조 설계부터 백엔드까지, 화면마다 내린 결정과 이유.">
+<meta property="og:description" content="강원도 삼척의 단체 여행사 유니투어의 웹사이트와 관리자 페이지를 외주로 혼자 만들었습니다. UI/UX, 프론트엔드, 백엔드, 품질 확인에서 내린 결정과 이유를 적었습니다.">
 <meta property="og:image" content="img/me.jpg">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -26,7 +26,6 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="story">이야기</a>
       <a href="record">이력</a>
-      <a href="contact">연락</a>
     </nav>
   </div>
 </header>
@@ -57,7 +56,7 @@
           <dl class="ut-facts">
             <div><dt>고객</dt><dd>유니투어 (강원도 삼척 단체 여행사)</dd></div>
             <div><dt>만든 화면</dt><dd>메인, 여행 상품 목록, 상품 상세, 회사 소개, 상담 신청, 관리자</dd></div>
-            <div><dt>맡은 범위</dt><dd>정보 구조 설계부터 관리자 페이지 개발까지 모두 직접</dd></div>
+            <div><dt>맡은 범위</dt><dd>정보 구조 설계부터 관리자 페이지 개발까지 혼자 진행</dd></div>
           </dl>
         </div>
       </div>
@@ -100,7 +99,7 @@
     <article class="ut-dec" aria-labelledby="d1">
       <div class="ut-dec__aside" data-reveal>
         <p class="ut-dec__no" aria-hidden="true">01</p>
-        <h3 class="ut-dec__title" id="d1">브로셔를 웹 구조로</h3>
+        <h3 class="ut-dec__title" id="d1">브로셔 내용을 항목별로 나눈 상세 페이지</h3>
       </div>
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
@@ -118,13 +117,13 @@
     <article class="ut-dec" aria-labelledby="d2">
       <div class="ut-dec__aside" data-reveal>
         <p class="ut-dec__no" aria-hidden="true">02</p>
-        <h3 class="ut-dec__title" id="d2">긴 상세 페이지에서 상담까지</h3>
+        <h3 class="ut-dec__title" id="d2">상단 고정 탭과 따라오는 상담 창</h3>
       </div>
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
           <div><dt>상황</dt><dd>상품 상세 페이지에는 사진, 일정, 요금 안내가 길게 이어집니다.</dd></div>
           <div><dt>결정</dt><dd>섹션 탭을 화면 상단에 고정했습니다. PC에서는 기간과 인원을 고르는 창이 스크롤을 따라 내려오고, 모바일에서는 스크롤을 내리면 상품명과 가격, 문의 버튼이 담긴 하단 바가 나타납니다.</dd></div>
-          <div><dt>이유</dt><dd>정보가 많은 페이지에서 원하는 내용으로 바로 옮겨 가고, 읽던 자리에서 곧바로 상담을 신청할 수 있게 하는 것이 목적이었습니다.</dd></div>
+          <div><dt>이유</dt><dd>정보가 많은 페이지에서 원하는 내용으로 바로 옮겨 가고, 읽던 자리에서 상담을 신청할 수 있게 하는 것이 목적이었습니다.</dd></div>
           <div><dt>결과</dt><dd>3박 4일과 4박 5일을 바꾸면 일정과 금액이 함께 바뀌어, 두 일정을 한 페이지에서 번갈아 비교할 수 있습니다.</dd></div>
         </dl>
         <figure class="ut-shot">
@@ -136,7 +135,7 @@
     <article class="ut-dec" aria-labelledby="d3">
       <div class="ut-dec__aside" data-reveal>
         <p class="ut-dec__no" aria-hidden="true">03</p>
-        <h3 class="ut-dec__title" id="d3">고른 내용을 신청서로</h3>
+        <h3 class="ut-dec__title" id="d3">고른 상품·기간·인원이 채워지는 상담 신청서</h3>
       </div>
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
@@ -153,7 +152,7 @@
     <article class="ut-dec" aria-labelledby="d4">
       <div class="ut-dec__aside" data-reveal>
         <p class="ut-dec__no" aria-hidden="true">04</p>
-        <h3 class="ut-dec__title" id="d4">함께 여행할 사람을 소개하는 페이지</h3>
+        <h3 class="ut-dec__title" id="d4">대표 이야기 중심의 회사 소개 페이지</h3>
       </div>
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
@@ -178,7 +177,7 @@
     <article class="ut-dec" aria-labelledby="d5">
       <div class="ut-dec__aside" data-reveal>
         <p class="ut-dec__no" aria-hidden="true">05</p>
-        <h3 class="ut-dec__title" id="d5">원본 브로셔는 사이트 안에서</h3>
+        <h3 class="ut-dec__title" id="d5">상세 페이지 안의 브로셔 PDF 뷰어</h3>
       </div>
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
@@ -227,7 +226,7 @@
         <dl class="ut-steps">
           <div><dt>상황</dt><dd>여행 상품은 시즌마다 일정과 요금이 바뀌고, 새 상품도 생깁니다.</dd></div>
           <div><dt>결정</dt><dd>상품 등록부터 공개까지 관리자 페이지에서 처리하게 했습니다. 상품을 작성하고 사진과 브로셔를 올린 뒤, 고객에게 보일 화면을 미리보기로 확인하고 공개합니다. 공개 전 초안은 고객 화면에도, 주소를 직접 입력해도 보이지 않습니다.</dd></div>
-          <div><dt>이유</dt><dd>바뀔 때마다 개발자를 거치지 않고, 운영자가 직접 작성하고 등록하는 구조가 필요했습니다.</dd></div>
+          <div><dt>이유</dt><dd>바뀔 때마다 개발자를 거치지 않고, 운영자가 상품을 직접 작성하고 등록할 수 있어야 했습니다.</dd></div>
           <div><dt>결과</dt><dd>공개된 상품은 각각 고유 주소를 가지고 공개 뒤에는 주소가 바뀌지 않아, 상담 중에는 해당 여행의 링크만 보내면 됩니다. 홈페이지 문구와 연락처, 자주 묻는 질문도 같은 곳에서 고칩니다.</dd></div>
         </dl>
         <figure class="ut-shot">
@@ -242,7 +241,7 @@
     <article class="ut-dec" aria-labelledby="d8">
       <div class="ut-dec__aside" data-reveal>
         <p class="ut-dec__no" aria-hidden="true">08</p>
-        <h3 class="ut-dec__title" id="d8">상담을 단계별로</h3>
+        <h3 class="ut-dec__title" id="d8">접수된 상담을 4단계로 관리</h3>
       </div>
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
@@ -256,7 +255,7 @@
     <article class="ut-dec" aria-labelledby="d9">
       <div class="ut-dec__aside" data-reveal>
         <p class="ut-dec__no" aria-hidden="true">09</p>
-        <h3 class="ut-dec__title" id="d9">고객 정보를 지키는 구조</h3>
+        <h3 class="ut-dec__title" id="d9">서버 구성과 관리자 권한 확인</h3>
       </div>
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
@@ -287,7 +286,7 @@
       <div class="ut-dec__body" data-reveal>
         <dl class="ut-steps">
           <div><dt>상황</dt><dd>일정을 출력해서 보는 경우가 있고, 화면낭독기나 키보드로 사이트를 이용하는 사람도 있습니다.</dd></div>
-          <div><dt>결정</dt><dd>종이로 보든 보조 기기로 쓰든 같은 정보를 얻도록, 인쇄 전용 레이아웃을 만들고 키보드와 화면낭독기로도 쓸 수 있게 화면을 손봤습니다.</dd></div>
+          <div><dt>결정</dt><dd>종이로 보든 보조 기기로 쓰든 같은 정보를 얻도록, 인쇄 전용 레이아웃을 만들고 키보드와 화면낭독기로도 쓸 수 있게 했습니다.</dd></div>
           <div><dt>결과</dt><dd>인쇄하면 메뉴와 버튼은 빠지고 글이 종이 크기에 맞게 조정되며, 하루 일정이 쪽 사이에서 잘리지 않습니다. 키보드로는 메뉴를 건너뛰어 본문으로 갈 수 있고, 인원을 바꾸면 화면낭독기가 바뀐 인원을 읽어 줍니다. 메뉴와 브로셔 창은 Esc로 닫으면 열었던 버튼으로 초점이 돌아옵니다.</dd></div>
         </dl>
         <figure class="ut-shot">
@@ -305,7 +304,7 @@
         <dl class="ut-steps">
           <div><dt>상황</dt><dd>관리자 권한과 상담 저장은 화면만 봐서는 제대로 동작하는지 알 수 없습니다.</dd></div>
           <div><dt>결정</dt><dd>고친 뒤에도 같은 결과가 나오는지 반복해서 확인할 수 있게 핵심 기능에 자동 테스트를 두고, 화면은 실제 브라우저에서 폭을 바꿔 가며 확인했습니다.</dd></div>
-          <div><dt>결과</dt><dd>기능을 고친 뒤에도 허락된 관리자만 고객 정보를 보고, 상담이 빠짐없이 저장되고, 공개 전 상품이 밖에 보이지 않는지 매번 자동으로 확인합니다. 작은 휴대폰 폭(320px)부터 PC 폭(1440px)까지 화면이 옆으로 넘치지 않고, 운영 서버에서도 상담 접수부터 상태 변경까지 확인한 뒤 검증용 데이터를 지웠습니다.</dd></div>
+          <div><dt>결과</dt><dd>기능을 고친 뒤에도 허락된 관리자만 고객 정보를 보고, 상담 신청이 저장되고, 공개 전 상품이 밖에 보이지 않는지 자동 테스트로 확인합니다. 작은 휴대폰 폭(320px)부터 PC 폭(1440px)까지 화면이 옆으로 넘치지 않았습니다. 운영 서버에서도 상담 접수부터 상태 변경까지 확인한 뒤 검증용 데이터를 지웠습니다.</dd></div>
         </dl>
       </div>
     </article>
@@ -356,7 +355,7 @@
       </div>
       <nav class="site-footer__nav" aria-labelledby="ft-pages">
         <h2 id="ft-pages">페이지</h2>
-        <ul><li><a href="./">홈</a></li><li><a href="story">이야기</a></li><li><a href="record">이력</a></li><li><a href="contact">연락</a></li></ul>
+        <ul><li><a href="./">홈</a></li><li><a href="story">이야기</a></li><li><a href="record">이력</a></li></ul>
       </nav>
       <div class="site-footer__ext">
         <h2>이편한자막</h2>
